@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My To-Do List — Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <aside id="nav-rail" class="nav-rail" aria-label="Primary navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="brand-text">
+            <strong>My To-Do List</strong>
+            <span>Task Workspace</span>
+          </div>
+        </div>
+
+        <nav style="margin-top: 26px;">
+          <div class="nav-section-label">Workspace</div>
+          <div class="nav-links">
+            <a href="index.html" class="nav-link" data-page="dashboard">
+              <span class="nav-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Dashboard</span>
+              </span>
+            </a>
+            <a href="tasks.html" class="nav-link" data-page="tasks">
+              <span class="nav-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>All Tasks</span>
+              </span>
+              <span class="nav-badge" id="nav-pending-badge">0</span>
+            </a>
+            <a href="calendar.html" class="nav-link" data-page="calendar">
+              <span class="nav-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Calendar</span>
+              </span>
+            </a>
+            <a href="analytics.html" class="nav-link" data-page="analytics">
+              <span class="nav-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Analytics</span>
+              </span>
+            </a>
+            <a href="settings.html" class="nav-link" data-page="settings">
+              <span class="nav-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Settings</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-mini-card">
+          <div class="nav-mini-top">
+            <span>Daily Progress</span>
+            <span id="nav-mini-percent">0%</span>
+          </div>
+          <div class="mini-progress-track">
+            <div class="mini-progress-fill" id="nav-mini-fill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="page-topbar">
+        <div class="page-title-block">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Productivity Analytics</h1>
+            <p class="subtitle">Visual breakdown of completion rate, categories, and priorities</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="date-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="today-date-text"></span>
+          </div>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-icon-wrap" id="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid" aria-label="Analytics summary">
+        <div class="stat-tile stat-total">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Tasks</span>
+            <strong class="stat-value" id="an-total">0</strong>
+          </div>
+        </div>
+        <div class="stat-tile stat-completed">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Completed</span>
+            <strong class="stat-value" id="an-completed">0</strong>
+          </div>
+        </div>
+        <div class="stat-tile stat-pending">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Pending</span>
+            <strong class="stat-value" id="an-pending">0</strong>
+          </div>
+        </div>
+        <div class="stat-tile stat-rate">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Overdue</span>
+            <strong class="stat-value" id="an-overdue">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completion Ring & Health Summary -->
+      <div class="equal-grid">
+        <section class="glass-card">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Efficiency</span>
+              <h2>Overall Completion Rate</h2>
+            </div>
+            <span class="count-pill" id="an-rate-pill">0%</span>
+          </div>
+          <div class="ring-layout">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="an-ring-circle" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="ring-center">
+                <strong id="an-ring-percent">0%</strong>
+                <span>Done</span>
+              </div>
+            </div>
+            <div>
+              <p class="motivation-text" id="an-health-title">No tasks recorded yet</p>
+              <p class="subtitle" id="an-health-subtitle">Add tasks to unlock real-time insights on your workflow.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Deadlines &amp; Focus</span>
+              <h2>Workload Health</h2>
+            </div>
+            <a href="calendar.html" class="section-link">Open Calendar →</a>
+          </div>
+          <div class="mini-highlights" style="margin-top: 8px; gap: 12px;">
+            <div class="cat-summary-item">
+              <span class="cat-name"><span class="dot dot-danger"></span>High Priority Pending</span>
+              <span class="cat-count" id="an-high-pending">0</span>
+            </div>
+            <div class="cat-summary-item">
+              <span class="cat-name"><span class="dot dot-warning"></span>Due Today</span>
+              <span class="cat-count" id="an-due-today">0</span>
+            </div>
+            <div class="cat-summary-item">
+              <span class="cat-name"><span class="dot dot-success"></span>Scheduled With Due Date</span>
+              <span class="cat-count" id="an-scheduled">0</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Category & Priority Charts -->
+      <div class="equal-grid">
+        <section class="glass-card">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Distribution</span>
+              <h2>Tasks by Category</h2>
+            </div>
+            <a href="tasks.html" class="section-link">Filter Tasks →</a>
+          </div>
+          <div id="category-bars" class="bar-list"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Urgency</span>
+              <h2>Tasks by Priority</h2>
+            </div>
+          </div>
+          <div id="priority-bars" class="bar-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button type="button" id="toast-undo-btn" class="toast-undo" hidden>Undo</button>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
